@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hammad Arshad, senior full stack developer in Dubai</title>
+  <meta name="description" content="Hammad Arshad is a senior full stack developer in Dubai. Drive from Dubai to Riyadh and Sialkot through four years of ERP systems, APIs, Vue interfaces, 25 live sites and 55 GitHub repositories, and walk into each workplace.">
+  <meta property="og:title" content="Hammad Arshad, senior full stack developer in Dubai">
+  <meta property="og:description" content="Drive from Dubai to Riyadh and Sialkot through four years of ERP systems, APIs and Vue interfaces, and walk into each workplace.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#120d26">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <script>
+    // Runs before first paint: restores the saved theme and decides whether this visit gets the 3D drive.
+    (function () {
+      var root = document.documentElement;
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') root.dataset.theme = t;
+      } catch (e) {}
+      if (!root.dataset.theme) root.dataset.theme = 'light'; // "light" is the sunset scene, "dark" is the night scene.
+      var q = new URLSearchParams(location.search);
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var wantFlat = q.has('flat') || (calm && !q.has('drive'));
+      var gl = false;
+      try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+      if (!wantFlat && gl) root.classList.add('is-3d');
+    })();
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" role="status">
+    <p class="loader__name">Hammad Arshad</p>
+    <p class="loader__note">Starting the engine</p>
+    <span class="loader__road" aria-hidden="true"></span>
+  </div>
+
+  <nav class="pill" aria-label="Main">
+    <a class="pill__name" href="#top">Hammad Arshad</a>
+    <ul class="pill__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <span class="pill__clock">Dubai <time data-clock>--:--</time></span>
+    <button class="pill__theme" type="button" id="theme" aria-label="Switch to night" title="Sunset or night">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+    <span class="pill__progress" aria-hidden="true"><i id="progress"></i></span>
+  </nav>
+
+  <main id="road">
+    <header class="step step--hero" id="top" data-stop="hero" data-section="top">
+      <div class="pin">
+        <div class="hero">
+          <h1 class="hero__title">I build the systems businesses run&nbsp;on.</h1>
+          <p class="hero__intro">Senior full stack developer in Dubai. Four years of ERP systems, the APIs behind them and the Vue interfaces in front. This road runs back through my career: Dubai, Riyadh, then Sialkot, where it started.</p>
+          <dl class="tally">
+            <div><dt>Years building</dt><dd>4+</dd></div>
+            <div><dt>GitHub repositories</dt><dd>55</dd></div>
+            <div><dt>Live sites and apps</dt><dd>25</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn--volt" href="#about" id="tour">Take the tour</a>
+            <a class="btn btn--line" href="https://wa.me/971568687899" target="_blank" rel="noopener">Message me on WhatsApp</a>
+          </div>
+          <ul class="keys" aria-label="How to drive">
+            <li class="keys--fine"><span class="keys__pad"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> or the arrow keys to drive</li>
+            <li class="keys--fine"><kbd>Shift</kbd> boost</li>
+            <li class="keys--fine"><kbd>E</kbd> go inside a building</li>
+            <li class="keys--fine"><kbd>Space</kbd> handbrake</li>
+            <li class="keys--fine"><kbd>R</kbd> back on the road</li>
+            <li class="keys--touch">Use the stick to drive, or tap Next stop</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <section class="step" id="about" data-stop="about" data-section="about" aria-labelledby="about-h">
+      <div class="pin">
+        <article class="card card--about">
+          <img class="card__portrait" src="assets/hammad.jpg" alt="Hammad Arshad in a navy suit, standing in an office" width="928" height="1120">
+          <h2 id="about-h">Senior full stack developer, four years in.</h2>
+          <p>I'm Hammad. I build ERP systems, multi-tenant backends and the interfaces in front of them, and I have led the teams that ship them. Today I work at White Sea Star General Trading in Dubai, where I build the company's systems and run its IT.</p>
+          <p>I code with agentic tools every day: Claude Code, Cursor, OpenAI Codex, Antigravity and Qwen.</p>
+          <dl class="facts">
+            <div><dt>Degree</dt><dd>BS Software Engineering, University of Sialkot. Silver medal, second in class, 3.7 CGPA.</dd></div>
+            <div><dt>Languages</dt><dd>English (fluent) and Urdu (native).</dd></div>
+            <div><dt>Availability</dt><dd>Open to new opportunities, in Dubai or remote.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-h">
+      <h2 class="section-title" id="experience-h">Experience</h2>
+
+      <div class="step" data-stop="wss" data-section="experience">
+        <div class="pin">
+          <article class="card card--role">
+            <p class="when"><time datetime="2026-10-24">October 2026</time> to now. Dubai, UAE.</p>
+            <h3>Full stack web developer and IT support</h3>
+            <p class="where">White Sea Star General Trading</p>
+            <ul class="duties">
+              <li>Run the office's day-to-day IT: hardware, software, networks and support for everyone who works here.</li>
+              <li>Manage the company websites, build new systems, and set up and run the servers they live on.</li>
+              <li>Research AI and automation tools and put the useful ones to work.</li>
+              <li>Administer email, cloud services, accounts and access.</li>
+              <li>Keep data safe with backups, access controls and good security practice.</li>
+              <li>Choose and roll out software, deal with vendors, and keep the IT asset register.</li>
+            </ul>
+            <ul class="tags"><li>Laravel</li><li>PHP</li><li>Vue.js</li><li>Nuxt.js</li><li>React</li><li>Three.js</li><li>TypeScript</li><li>MySQL</li><li>Docker</li><li>AWS</li><li>Hostinger</li><li>CI/CD</li><li>Domains and DNS</li><li>Server setup</li><li>Email and cloud admin</li><li>Backups</li><li>Networks</li><li>Claude Code</li><li>Cursor</li><li>OpenAI Codex</li></ul>
+            <p class="links links--enter"><button class="btn btn--volt" type="button" data-enter="wss">Go inside the office</button></p>
+            <div class="rooms" data-room="wss" data-name="White Sea Star General Trading">
+              <div class="rooms__intro"><h4>The office</h4><p>Seven displays cover what I do here. Walk up to one, or pick it from the list.</p></div>
+              <article class="exhibit" data-exhibit="support"><h4>IT systems and support</h4><p>I look after the office's day-to-day IT: hardware, software and the network. When something stops working for someone, I am the one they call.</p><ul class="tags"><li>Hardware</li><li>Software</li><li>Networks</li><li>Troubleshooting</li></ul></article>
+              <article class="exhibit" data-exhibit="web"><h4>Websites and servers</h4><p>I manage the company's websites and coordinate updates, maintenance and improvements with outside developers and hosting providers.</p><p>I also build new systems, and set up and run the servers they live on.</p><ul class="tags"><li>Laravel</li><li>Vue.js</li><li>Server setup</li><li>AWS</li><li>Hostinger</li><li>Domain migration</li></ul></article>
+              <article class="exhibit" data-exhibit="ai"><h4>AI tools and automation</h4><p>I research practical AI applications, automation tools and digital solutions, then put the useful ones to work so routine jobs take less of everyone's time.</p><ul class="tags"><li>Claude Code</li><li>Cursor</li><li>OpenAI Codex</li><li>Antigravity</li><li>Qwen</li></ul></article>
+              <article class="exhibit" data-exhibit="cloud"><h4>Email, cloud and access</h4><p>I administer the email system, cloud services, software accounts and online platforms. That includes setting people up when they join and managing who can reach what.</p></article>
+              <article class="exhibit" data-exhibit="security"><h4>Security and backups</h4><p>I keep the company's systems and data protected with backups, access controls and basic cybersecurity practice.</p></article>
+              <article class="exhibit" data-exhibit="assets"><h4>Software, vendors and IT assets</h4><p>I help choose and roll out new software, work with outside IT providers and technology vendors, and keep the record of IT assets, software and subscriptions.</p></article>
+              <article class="exhibit" data-exhibit="stack"><h4>What I build with here</h4><p>The stack behind the systems and sites I build and run.</p><ul class="tags"><li>Laravel</li><li>PHP</li><li>Vue.js</li><li>Nuxt.js</li><li>React</li><li>Three.js</li><li>TypeScript</li><li>MySQL</li><li>Docker</li><li>AWS</li><li>Hostinger</li><li>CI/CD pipelines</li><li>Domains and DNS</li><li>Server deployment</li><li>Claude Code</li><li>Cursor</li></ul></article>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="cyber" data-section="experience">
+        <div class="pin">
+          <article class="card card--role">
+            <p class="when"><time datetime="2023-01">January 2023</time> to <time datetime="2026-10-17">October 2026</time>. Dubai, UAE.</p>
+            <h3>Senior web developer</h3>
+            <p class="where">Cyber Automotive Solutions</p>
+            <ul class="duties">
+              <li>Led cross-functional teams through full project lifecycles: sprint planning, backlog grooming, daily stand-ups and on-time delivery.</li>
+              <li>Designed REST APIs from the ground up and integrated eleven outside platforms, with webhooks for two-way sync.</li>
+              <li>Owned the core ERP modules: inventory, roles and permissions, invoice automation and job estimation.</li>
+              <li>Shipped appointment scheduling, technician availability, BI dashboards, cost estimation and subscription plan logic.</li>
+              <li>Built the interfaces in Vue.js, Nuxt.js and Vuetify, working from Figma with designers and stakeholders.</li>
+              <li>Integrated PCI-compliant payment gateways, led code reviews and kept the technical documentation.</li>
+            </ul>
+            <ul class="tags"><li>PHP</li><li>Laravel</li><li>Vue.js</li><li>Nuxt.js</li><li>Vuetify</li><li>REST APIs</li><li>Webhooks</li><li>MySQL</li><li>Figma</li></ul>
+            <p class="links links--enter"><button class="btn btn--volt" type="button" data-enter="cyber">Go inside the workshop</button></p>
+            <div class="rooms" data-room="cyber" data-name="Cyber Automotive Solutions">
+              <div class="rooms__intro"><h4>The workshop</h4><p>The ERP I worked on runs body shops like this one. Six displays cover the job. Walk up to one, or pick it from the list.</p></div>
+              <article class="exhibit" data-exhibit="lead"><h4>Leading the team</h4><p>I led cross-functional development teams through complete project lifecycles, running sprint planning, backlog grooming and daily stand-ups.</p><p>I assigned and tracked the work across developers so milestones landed on time.</p><ul class="tags"><li>Agile</li><li>Sprint planning</li><li>Backlog grooming</li><li>Stand-ups</li></ul></article>
+              <article class="exhibit" data-exhibit="integrations"><h4>Eleven platforms integrated</h4><p>I designed and built the REST APIs from the ground up, then connected the ERP to eleven outside services, with custom webhooks so data moves both ways in real time.</p><ul class="tags"><li>Twilio (WhatsApp Business API)</li><li>Pusher</li><li>Wazzup</li><li>Axalta</li><li>ZATCA</li><li>SAP</li><li>KeyLoop</li><li>LINE Messaging</li><li>Akzo Nobel</li><li>DBS DMS</li><li>BASF</li></ul></article>
+              <article class="exhibit" data-exhibit="erp"><h4>The ERP modules</h4><p>I owned the modules the business depends on and kept improving them: inventory management, roles and permissions, invoice automation and job estimation. Less of the work had to be done by hand.</p></article>
+              <article class="exhibit" data-exhibit="features"><h4>Features shipped</h4><p>Features I delivered from start to finish: appointment scheduling, technician availability tracking, business intelligence dashboards, cost estimation tools and the logic that assigns custom subscription plans.</p></article>
+              <article class="exhibit" data-exhibit="frontend"><h4>Interfaces in Vue and Nuxt</h4><p>I built responsive interfaces in Vue.js, Nuxt.js and Vuetify, handling complex UI states, performance and cross-device edge cases.</p><p>I worked in Figma with designers and stakeholders, so every screen matched how the business really works.</p><ul class="tags"><li>Vue.js</li><li>Nuxt.js</li><li>Vuetify</li><li>Figma</li></ul></article>
+              <article class="exhibit" data-exhibit="quality"><h4>Payments and code quality</h4><p>I integrated secure, PCI-compliant payment gateways for real-time transactions.</p><p>I pushed for clean architecture and reusable components, led peer code reviews and kept thorough technical documentation.</p></article>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="siraj" data-section="experience">
+        <div class="pin">
+          <article class="card card--role">
+            <p class="when"><time datetime="2024-08">August 2024</time> to <time datetime="2025-01">January 2025</time>. Riyadh, KSA. Remote, freelance.</p>
+            <h3>Web developer</h3>
+            <p class="where">Siraj Tech</p>
+            <ul class="duties">
+              <li>Designed a multi-tenant Laravel and MySQL backend for a café mobile app, serving many independent cafés and up to 1,000 concurrent users.</li>
+              <li>Built REST APIs for table reservations, automated billing, loyalty points, user profiles and per-café settings.</li>
+              <li>Added token-based sign-in, role-based access control, live table availability and push notifications.</li>
+              <li>Deployed to the cloud with scheduled jobs.</li>
+            </ul>
+            <ul class="tags"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Pusher</li><li>Firebase</li><li>REST APIs</li><li>Cloud deployment</li><li>Cron jobs</li></ul>
+            <p class="links links--enter"><button class="btn btn--volt" type="button" data-enter="siraj">Go inside the café</button></p>
+            <div class="rooms" data-room="siraj" data-name="Siraj Tech">
+              <div class="rooms__intro"><h4>The café</h4><p>The backend I built served cafés like this one. Four displays cover it. Walk up to one, or pick it from the list.</p></div>
+              <article class="exhibit" data-exhibit="tenants"><h4>One backend, many cafés</h4><p>I designed and built a multi-tenant backend in Laravel and MySQL for a café mobile app. Each café has its own account and its data stays strictly separate.</p><p>The schema is flexible, queries stay fast, and the platform supports up to 1,000 people at once.</p><ul class="tags"><li>Laravel</li><li>MySQL</li><li>Multi-tenant</li></ul></article>
+              <article class="exhibit" data-exhibit="apis"><h4>The APIs</h4><p>A full set of REST APIs: table reservations, automated billing, loyalty point tracking, user profiles and the settings each café can change for itself.</p></article>
+              <article class="exhibit" data-exhibit="realtime"><h4>Live tables and notifications</h4><p>Secure token-based sign-in with role-based access control.</p><p>Live table availability, loyalty points worked out on the spot and instant push notifications, built with Firebase and Pusher.</p><ul class="tags"><li>Firebase</li><li>Pusher</li><li>RBAC</li></ul></article>
+              <article class="exhibit" data-exhibit="deploy"><h4>Deployment</h4><p>I deployed the whole backend to the cloud, built in modules so new features can be added later, with scheduled tasks run by cron jobs.</p><ul class="tags"><li>Cloud deployment</li><li>Cron jobs</li></ul></article>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="patronecs" data-section="experience">
+        <div class="pin">
+          <article class="card card--role">
+            <p class="when"><time datetime="2022-08">August</time> to <time datetime="2022-12">December 2022</time>. Sialkot, Pakistan. Internship.</p>
+            <h3>WordPress developer</h3>
+            <p class="where">Patronecs</p>
+            <ul class="duties">
+              <li>Built real estate websites from scratch in WordPress, working from supplied design mockups.</li>
+              <li>Customized themes, plugins and property listing features for each client.</li>
+              <li>Delivered sites that were responsive and SEO-friendly.</li>
+            </ul>
+            <ul class="tags"><li>WordPress</li><li>PHP</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <p class="links links--enter"><button class="btn btn--volt" type="button" data-enter="patronecs">Go inside the office</button></p>
+            <div class="rooms" data-room="patronecs" data-name="Patronecs">
+              <div class="rooms__intro"><h4>The office</h4><p>My first job in the industry. Three displays cover it. Walk up to one, or pick it from the list.</p></div>
+              <article class="exhibit" data-exhibit="sites"><h4>Real estate websites from mockups</h4><p>I built complete real estate websites from scratch in WordPress, turning the design mockups I was given into working, production-ready sites.</p></article>
+              <article class="exhibit" data-exhibit="listings"><h4>Themes, plugins and listings</h4><p>I customized themes, plugins and the property listing features to fit what each client needed and how they worked.</p></article>
+              <article class="exhibit" data-exhibit="quality"><h4>Responsive and search-friendly</h4><p>Every site I delivered was responsive, SEO-friendly and tuned to feel smooth on any device.</p></article>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="edu" data-section="experience">
+        <div class="pin">
+          <article class="card card--role">
+            <p class="when"><time datetime="2018-10">October 2018</time> to <time datetime="2022-08">August 2022</time>. Sialkot, Pakistan.</p>
+            <h3>BS Software Engineering</h3>
+            <p class="where">University of Sialkot</p>
+            <ul class="duties">
+              <li>Graduated second in class with a silver medal and a 3.7 CGPA.</li>
+              <li>Capstone, built alone: a Django web app, a Flutter mobile app and a YOLO deep learning model for its vision features.</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>Django</li><li>Flutter</li><li>YOLO</li></ul>
+            <p class="links links--enter"><button class="btn btn--volt" type="button" data-enter="edu">Go inside the hall</button></p>
+            <div class="rooms" data-room="edu" data-name="University of Sialkot">
+              <div class="rooms__intro"><h4>The hall</h4><p>Where it started. Five displays cover the degree and the final year project. Walk up to one, or pick it from the list.</p></div>
+              <article class="exhibit" data-exhibit="medal"><h4>Silver medal, second in class</h4><p>I graduated second in my class with a silver medal and a 3.7 CGPA, with top grades across the programming courses.</p></article>
+              <article class="exhibit" data-exhibit="web"><h4>Capstone: the web app</h4><p>For my final year project I designed and built a complete product on my own. The first part is a full-stack web application in Python and Django.</p><p class="links"><a href="https://github.com/Hammad-arshad18/SmartGarbage_API" target="_blank" rel="noopener">SmartGarbage_API on GitHub</a></p></article>
+              <article class="exhibit" data-exhibit="mobile"><h4>Capstone: the mobile app</h4><p>The second part is a companion mobile app built with Flutter.</p><p class="links"><a href="https://github.com/Hammad-arshad18/smartgarbage" target="_blank" rel="noopener">smartgarbage on GitHub</a></p></article>
+              <article class="exhibit" data-exhibit="vision"><h4>Capstone: the vision model</h4><p>The third part is a custom deep learning model I trained with YOLO. It powers the product's vision-based features.</p><p class="links"><a href="https://github.com/Hammad-arshad18/Garbage-Detection" target="_blank" rel="noopener">Garbage-Detection on GitHub</a></p></article>
+              <article class="exhibit" data-exhibit="grades"><h4>Four years of software engineering</h4><p>Bachelor of Science in Software Engineering, October 2018 to August 2022. Along the way I built UsktGPA, a GPA calculator for University of Sialkot students.</p><p class="links"><a href="https://github.com/Hammad-arshad18/UsktGPA" target="_blank" rel="noopener">UsktGPA on GitHub</a></p></article>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 class="section-title" id="work-h">Selected work</h2>
+
+      <div class="step" data-stop="orbit" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <img class="card__shot" src="assets/orbit-admin.jpg" alt="Orbit Admin: an order history screen in dark mode and a banking dashboard in light mode" width="1600" height="800" loading="lazy">
+            <p class="badge">Open source, live demo</p>
+            <h3>Orbit Admin</h3>
+            <p>An admin dashboard template for Vue 3 and PrimeVue 4: dashboards, apps, a full e-commerce flow, user management and auth pages. Seven menu layouts, 17 colors, light and dark, all switchable from a settings panel.</p>
+            <ul class="tags"><li>Vue 3</li><li>PrimeVue 4</li><li>Vite</li><li>Chart.js</li></ul>
+            <p class="links">
+              <a href="https://hammad-arshad18.github.io/orbit-admin/" target="_blank" rel="noopener">Open the live demo</a>
+              <a href="https://github.com/Hammad-arshad18/orbit-admin" target="_blank" rel="noopener">Read the source</a>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="dms" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">Live</p>
+            <h3>Fenix DMS</h3>
+            <p>A multi-tenant dealership management system for a heavy machinery dealership group in the UAE, in English and Arabic with a full right-to-left layout.</p>
+            <p>It covers an executive dashboard, a 12-stage leads board, vehicle stock, quotations, sales orders and tax invoices, imports and customs, deliveries, bank finance, and roles with per-module permissions.</p>
+            <ul class="tags"><li>Laravel 10</li><li>Sanctum</li><li>Vue 3</li><li>PrimeVue</li><li>Pinia</li><li>MySQL</li></ul>
+            <p class="links">
+              <a href="https://dms.fenix-uae.com" target="_blank" rel="noopener">Open dms.fenix-uae.com</a>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="smackchat" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">Open source</p>
+            <h3>SmackChat</h3>
+            <p>Office chat where checking out writes your timesheet. Channels, private messages, threads, reactions, full-text search and a command palette, with message text encrypted at rest.</p>
+            <p>The floor clock tracks check-in, breaks and check-out, and gives the owner an attendance heatmap and a CSV export.</p>
+            <ul class="tags"><li>Laravel</li><li>Vue</li><li>PrimeVue</li><li>MySQL</li><li>Ably</li></ul>
+            <p class="links">
+              <a href="https://chat.lbycargo.com" target="_blank" rel="noopener">Open chat.lbycargo.com</a>
+              <a href="https://github.com/Hammad-arshad18/SmackChat" target="_blank" rel="noopener">Read the source</a>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="frinder" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <img class="card__shot" src="assets/frinder.png" alt="The Frinder homepage with the headline 'Dating with nothing locked' and a profile card" width="1440" height="760" loading="lazy">
+            <p class="badge">Open source</p>
+            <h3>Frinder</h3>
+            <p>A free dating app. Swiping, matching, chat and every filter, with no paywall and no ads. One Laravel API serves the Expo mobile app.</p>
+            <ul class="tags"><li>Laravel</li><li>PHP</li><li>Expo</li><li>React Native</li><li>TypeScript</li></ul>
+            <p class="links">
+              <a href="https://github.com/Hammad-arshad18/Frinder" target="_blank" rel="noopener">Read the source</a>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="cognishift" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">Open source</p>
+            <h3>CogniShift</h3>
+            <p>A multi-tenant HR platform with AI-generated insights, employee analytics and automated workflows. Tenants stay isolated, and the slow AI work runs on queues with Laravel Horizon.</p>
+            <ul class="tags"><li>Laravel</li><li>Vue 3</li><li>Inertia</li><li>Tailwind CSS</li><li>Horizon</li></ul>
+            <p class="links">
+              <a href="https://github.com/Hammad-arshad18/CogniShift" target="_blank" rel="noopener">Read the source</a>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="counterflow" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">Private repositories</p>
+            <h3>Counterflow POS</h3>
+            <p>A local-first point of sale for shops, built as a desktop app for Windows and macOS. It keeps selling when the internet is down.</p>
+            <p>A separate licence server activates each install. Its validation endpoint is plain PHP with one indexed lookup, so a check takes about a millisecond.</p>
+            <ul class="tags"><li>Electron</li><li>React</li><li>TypeScript</li><li>Vite</li><li>PHP</li></ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="alserb" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">Open source</p>
+            <h3>Alserb Medical</h3>
+            <p>A storefront in Arabic and English for an importer of medical equipment. Customers build an order list and send a request, then follow its status by email and a tracking page.</p>
+            <p>Staff manage orders, inquiries and the catalog from an admin panel.</p>
+            <ul class="tags"><li>PHP 8</li><li>MySQL</li><li>SMTP</li><li>Arabic RTL</li></ul>
+            <p class="links">
+              <a href="https://alserbmedical.com" target="_blank" rel="noopener">Open alserbmedical.com</a>
+              <a href="https://github.com/Hammad-arshad18/alserb-medical" target="_blank" rel="noopener">Read the source</a>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="dapoco" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">Open source</p>
+            <h3>Dapoco</h3>
+            <p>An animated 3D showroom website for Dapoco Furnitures Trading in Dubai. Photoreal furniture models share a single WebGL canvas as you scroll.</p>
+            <ul class="tags"><li>React</li><li>Three.js</li><li>GSAP</li><li>Lenis</li><li>Vite</li></ul>
+            <p class="links">
+              <a href="https://github.com/Hammad-arshad18/Dapoco" target="_blank" rel="noopener">Read the source</a>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="hunarraah" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">Open source</p>
+            <h3>HunarRaah</h3>
+            <p>A course platform for one organization. Course access, payment reconciliation, progress and certificates are all controlled on the server, with a Filament admin panel.</p>
+            <ul class="tags"><li>Laravel 10</li><li>React 19</li><li>Inertia 2</li><li>Filament</li></ul>
+            <p class="links">
+              <a href="https://github.com/Hammad-arshad18/HunarRaah" target="_blank" rel="noopener">Read the source</a>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="inventory" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">Open source</p>
+            <h3>Inventory Management</h3>
+            <p>A desktop app for a shop's stock: items, suppliers, barcode scanning, low-stock alerts, a point of sale and printed receipts.</p>
+            <ul class="tags"><li>Electron</li><li>Node.js 20</li><li>JavaScript</li></ul>
+            <p class="links">
+              <a href="https://github.com/Hammad-arshad18/inventory-management" target="_blank" rel="noopener">Read the source</a>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="smartgarbage" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">Final-year project</p>
+            <h3>Smart Garbage</h3>
+            <p>My capstone, designed and built alone: a Django web app and API, a Flutter mobile app, and a YOLO deep learning model that detects garbage from a camera.</p>
+            <ul class="tags"><li>Python</li><li>Django</li><li>Flutter</li><li>YOLO</li></ul>
+            <p class="links">
+              <a href="https://github.com/Hammad-arshad18/smartgarbage" target="_blank" rel="noopener">The Flutter app</a>
+              <a href="https://github.com/Hammad-arshad18/SmartGarbage_API" target="_blank" rel="noopener">The Django API</a>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="step" data-stop="sites" data-section="work">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">25 online</p>
+            <h3>Live websites and applications</h3>
+            <p>Everything of mine that is running in production today: company sites in Arabic and English, a dealership system and its API, a chat app, admin panels and storefronts.</p>
+            <ul class="sites sites--all">
+              <li><a href="https://chat.lbycargo.com" target="_blank" rel="noopener">SmackChat</a></li>
+              <li><a href="https://dms.fenix-uae.com" target="_blank" rel="noopener">Fenix DMS</a></li>
+              <li><a href="https://api.fenix-uae.com" target="_blank" rel="noopener">Fenix DMS API</a></li>
+              <li><a href="https://fenix-uae.com" target="_blank" rel="noopener">Fenix UAE</a></li>
+              <li><a href="https://www.whiteseastar.com" target="_blank" rel="noopener">White Sea Star</a></li>
+              <li><a href="https://capital-spire.com" target="_blank" rel="noopener">Capital Spire</a></li>
+              <li><a href="https://trizoneuae.com" target="_blank" rel="noopener">Trizone UAE</a></li>
+              <li><a href="https://hadarahm.com" target="_blank" rel="noopener">Hadarahm</a></li>
+              <li><a href="https://hadaratravels.com" target="_blank" rel="noopener">Hadara Travels</a></li>
+              <li><a href="https://www.alfrabi.com" target="_blank" rel="noopener">Alfrabi</a></li>
+              <li><a href="https://www.trasbmllc.com" target="_blank" rel="noopener">TRASBM LLC</a></li>
+              <li><a href="https://sanabelfoodsllc.com" target="_blank" rel="noopener">Sanabel Foods</a></li>
+              <li><a href="https://bluearrowfoodstuff.com" target="_blank" rel="noopener">Blue Arrow Foodstuff</a></li>
+              <li><a href="https://sharpsparkgt.com" target="_blank" rel="noopener">Sharp Spark GT</a></li>
+              <li><a href="https://flavournco.com" target="_blank" rel="noopener">Flavour &amp; Co</a></li>
+              <li><a href="https://alserbmedical.com" target="_blank" rel="noopener">Alserb Medical</a></li>
+              <li><a href="https://al-diqqa.com" target="_blank" rel="noopener">Al Diqqa</a></li>
+              <li><a href="https://anwar-althuraya.com" target="_blank" rel="noopener">Anwar Al Tharya</a></li>
+              <li><a href="https://aalam-alharth.com" target="_blank" rel="noopener">Aalam Al Harth</a></li>
+              <li><a href="https://lbycargo.com" target="_blank" rel="noopener">LBY Cargo</a></li>
+              <li><a href="https://igmma.net" target="_blank" rel="noopener">IGMMA</a></li>
+              <li><a href="https://admin.igmma.net" target="_blank" rel="noopener">IGMMA Admin</a></li>
+              <li><a href="https://api.igmma.net/api" target="_blank" rel="noopener">IGMMA API</a></li>
+              <li><a href="https://hammad-arshad18.github.io/portfolio" target="_blank" rel="noopener">Portfolio</a></li>
+              <li><a href="https://hammad-arshad18.github.io/RobotReact" target="_blank" rel="noopener">RobotReact</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="step step--right" data-stop="github" data-section="work" data-side="left">
+        <div class="pin">
+          <article class="card">
+            <p class="badge">GitHub</p>
+            <h3>55 repositories, one container each</h3>
+            <p>Every container in this yard is a repository on my GitHub: 37 public and 18 private. The color is its main language. Drive between the rows to read them, or open the full list.</p>
+            <ul class="legend"><li data-group="PHP"><i></i>PHP <b>21</b></li><li data-group="JavaScript"><i></i>JavaScript <b>12</b></li><li data-group="TypeScript"><i></i>TypeScript <b>7</b></li><li data-group="Vue"><i></i>Vue <b>5</b></li><li data-group="HTML and CSS"><i></i>HTML and CSS <b>4</b></li><li data-group="Other"><i></i>Other <b>6</b></li></ul>
+            <p class="links">
+              <button class="btn btn--volt" type="button" id="repos-open">See all 55 repositories</button>
+              <a href="https://github.com/Hammad-arshad18" target="_blank" rel="noopener">Open my GitHub profile</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="repos" id="repos" aria-labelledby="repos-h">
+      <div class="repos__head">
+        <h2 id="repos-h">All repositories</h2>
+        <button class="chip repos__close" type="button" id="repos-close">Close</button>
+      </div>
+      <p class="repos__sum">55 repositories on GitHub: 37 public and 18 private. Private ones are listed without a link.</p>
+      <div class="repos__filters" role="group" aria-label="Filter by language"><button class="chip" type="button" data-filter="" aria-pressed="true">All 55</button><button class="chip" type="button" data-filter="PHP" aria-pressed="false">PHP 21</button><button class="chip" type="button" data-filter="JavaScript" aria-pressed="false">JavaScript 12</button><button class="chip" type="button" data-filter="TypeScript" aria-pressed="false">TypeScript 7</button><button class="chip" type="button" data-filter="Vue" aria-pressed="false">Vue 5</button><button class="chip" type="button" data-filter="HTML and CSS" aria-pressed="false">HTML and CSS 4</button><button class="chip" type="button" data-filter="Other" aria-pressed="false">Other 6</button></div>
+      <ul class="repos__list">
+        <li data-name="orbit-admin" data-lang="Vue" data-group="Vue" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/orbit-admin" target="_blank" rel="noopener">orbit-admin</a><span class="repos__meta">Vue, 2026</span><p>Admin dashboard template for Vue 3 and PrimeVue 4</p></li>
+        <li data-name="dms-system" data-lang="PHP" data-group="PHP" data-made="2026" data-private="1"><span class="repos__name">dms-system</span><span class="repos__meta">PHP, 2026, private</span><p>Multi-tenant dealership management system in English and Arabic</p></li>
+        <li data-name="Frinder" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Frinder" target="_blank" rel="noopener">Frinder</a><span class="repos__meta">PHP, 2026</span><p>Free dating app: a Laravel API and an Expo mobile app</p></li>
+        <li data-name="SmackChat" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/SmackChat" target="_blank" rel="noopener">SmackChat</a><span class="repos__meta">PHP, 2026</span><p>Office chat where checking out writes the timesheet</p></li>
+        <li data-name="Dapoco" data-lang="JavaScript" data-group="JavaScript" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Dapoco" target="_blank" rel="noopener">Dapoco</a><span class="repos__meta">JavaScript, 2026</span><p>Animated 3D website for a Dubai furniture company</p></li>
+        <li data-name="Hindam-Al-Sharq" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Hindam-Al-Sharq" target="_blank" rel="noopener">Hindam-Al-Sharq</a><span class="repos__meta">PHP, 2026</span><p>Company website in plain PHP</p></li>
+        <li data-name="Sadan" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Sadan" target="_blank" rel="noopener">Sadan</a><span class="repos__meta">PHP, 2026</span><p>Property listings website with an admin area</p></li>
+        <li data-name="creovia-studio" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/creovia-studio" target="_blank" rel="noopener">creovia-studio</a><span class="repos__meta">PHP, 2026</span><p>Studio website in plain PHP</p></li>
+        <li data-name="Sharp-Spark" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Sharp-Spark" target="_blank" rel="noopener">Sharp-Spark</a><span class="repos__meta">PHP, 2026</span><p>Corporate website for a Dubai trading company, with Arabic</p></li>
+        <li data-name="Flavor-and-Co" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Flavor-and-Co" target="_blank" rel="noopener">Flavor-and-Co</a><span class="repos__meta">PHP, 2026</span><p>Website for a Dubai restaurant management company</p></li>
+        <li data-name="alserb-medical" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/alserb-medical" target="_blank" rel="noopener">alserb-medical</a><span class="repos__meta">PHP, 2026</span><p>Bilingual storefront for a medical equipment importer</p></li>
+        <li data-name="WSS" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/WSS" target="_blank" rel="noopener">WSS</a><span class="repos__meta">PHP, 2026</span><p>White Sea Star website and partner portal</p></li>
+        <li data-name="al-diqqa" data-lang="JavaScript" data-group="JavaScript" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/al-diqqa" target="_blank" rel="noopener">al-diqqa</a><span class="repos__meta">JavaScript, 2026</span><p>Company website, server-rendered</p></li>
+        <li data-name="Anwar-Al-Tharya" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Anwar-Al-Tharya" target="_blank" rel="noopener">Anwar-Al-Tharya</a><span class="repos__meta">PHP, 2026</span><p>Bilingual website for an electrical materials importer</p></li>
+        <li data-name="Aalam-Al-Harth" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Aalam-Al-Harth" target="_blank" rel="noopener">Aalam-Al-Harth</a><span class="repos__meta">PHP, 2026</span><p>Bilingual website for an animal feed and mills company</p></li>
+        <li data-name="lybcargo" data-lang="PHP" data-group="PHP" data-made="2026" data-private="1"><span class="repos__name">lybcargo</span><span class="repos__meta">PHP, 2026, private</span><p>Cargo company website with shipment tracking</p></li>
+        <li data-name="counterflow-pos" data-lang="JavaScript" data-group="JavaScript" data-made="2026" data-private="1"><span class="repos__name">counterflow-pos</span><span class="repos__meta">JavaScript, 2026, private</span><p>Local-first retail point of sale for Windows and macOS</p></li>
+        <li data-name="pos-api" data-lang="PHP" data-group="PHP" data-made="2026" data-private="1"><span class="repos__name">pos-api</span><span class="repos__meta">PHP, 2026, private</span><p>Licence manager and validation API for desktop apps</p></li>
+        <li data-name="HunarRaah" data-lang="PHP" data-group="PHP" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/HunarRaah" target="_blank" rel="noopener">HunarRaah</a><span class="repos__meta">PHP, 2026</span><p>Course platform with Laravel, React, Inertia and Filament</p></li>
+        <li data-name="ats-resume-system" data-lang="TypeScript" data-group="TypeScript" data-made="2026" data-private="1"><span class="repos__name">ats-resume-system</span><span class="repos__meta">TypeScript, 2026, private</span><p>ATS résumé system in Next.js and Supabase</p></li>
+        <li data-name="movo" data-lang="TypeScript" data-group="TypeScript" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/movo" target="_blank" rel="noopener">movo</a><span class="repos__meta">TypeScript, 2026</span><p>Next.js and Tailwind app</p></li>
+        <li data-name="coffee-shop" data-lang="TypeScript" data-group="TypeScript" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/coffee-shop" target="_blank" rel="noopener">coffee-shop</a><span class="repos__meta">TypeScript, 2026</span><p>Specialty coffee e-commerce app</p></li>
+        <li data-name="erp-pos" data-lang="JavaScript" data-group="JavaScript" data-made="2026" data-private="1"><span class="repos__name">erp-pos</span><span class="repos__meta">JavaScript, 2026, private</span><p>Supermarket ERP and point of sale</p></li>
+        <li data-name="erp-fe" data-lang="JavaScript" data-group="JavaScript" data-made="2026" data-private="1"><span class="repos__name">erp-fe</span><span class="repos__meta">JavaScript, 2026, private</span><p>React front end for the supermarket ERP</p></li>
+        <li data-name="erp-backend" data-lang="JavaScript" data-group="JavaScript" data-made="2026" data-private="1"><span class="repos__name">erp-backend</span><span class="repos__meta">JavaScript, 2026, private</span><p>Supermarket ERP backend: Node, Express, MongoDB</p></li>
+        <li data-name="portfolio" data-lang="TypeScript" data-group="TypeScript" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/portfolio" target="_blank" rel="noopener">portfolio</a><span class="repos__meta">TypeScript, 2026</span><p>Earlier portfolio in React and Firebase</p></li>
+        <li data-name="portfolio-version-1" data-lang="TypeScript" data-group="TypeScript" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/portfolio-version-1" target="_blank" rel="noopener">portfolio-version-1</a><span class="repos__meta">TypeScript, 2026</span><p>First version of the React portfolio</p></li>
+        <li data-name="CogniShift" data-lang="Vue" data-group="Vue" data-made="2026" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/CogniShift" target="_blank" rel="noopener">CogniShift</a><span class="repos__meta">Vue, 2026</span><p>AI-powered multi-tenant HR platform</p></li>
+        <li data-name="inventory-management" data-lang="JavaScript" data-group="JavaScript" data-made="2025" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/inventory-management" target="_blank" rel="noopener">inventory-management</a><span class="repos__meta">JavaScript, 2025</span><p>Desktop inventory and point of sale app in Electron</p></li>
+        <li data-name="invoicy" data-lang="TypeScript" data-group="TypeScript" data-made="2025" data-private="1"><span class="repos__name">invoicy</span><span class="repos__meta">TypeScript, 2025, private</span><p>Invoicing app prototype</p></li>
+        <li data-name="Portfolio-Old" data-lang="Blade" data-group="PHP" data-made="2025" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Portfolio-Old" target="_blank" rel="noopener">Portfolio-Old</a><span class="repos__meta">Blade, 2025</span><p>Old portfolio in Laravel Blade</p></li>
+        <li data-name="Alora" data-lang="PHP" data-group="PHP" data-made="2025" data-private="1"><span class="repos__name">Alora</span><span class="repos__meta">PHP, 2025, private</span><p>Multi-tenant café app backend in Laravel</p></li>
+        <li data-name="taleem" data-lang="Vue" data-group="Vue" data-made="2025" data-private="1"><span class="repos__name">taleem</span><span class="repos__meta">Vue, 2025, private</span><p>Vue app</p></li>
+        <li data-name="team24" data-lang="Vue" data-group="Vue" data-made="2024" data-private="1"><span class="repos__name">team24</span><span class="repos__meta">Vue, 2024, private</span><p>Vue and PHP app</p></li>
+        <li data-name="the-business" data-lang="Vue" data-group="Vue" data-made="2024" data-private="1"><span class="repos__name">the-business</span><span class="repos__meta">Vue, 2024, private</span><p>Vue app</p></li>
+        <li data-name="mtls-handshake-example" data-lang="Other" data-group="Other" data-made="2025" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/mtls-handshake-example" target="_blank" rel="noopener">mtls-handshake-example</a><span class="repos__meta">Other, 2025</span><p>Mutual TLS examples (fork)</p></li>
+        <li data-name="Nuxt-Base" data-lang="JavaScript" data-group="JavaScript" data-made="2023" data-private="1"><span class="repos__name">Nuxt-Base</span><span class="repos__meta">JavaScript, 2023, private</span><p>Nuxt starter for new projects</p></li>
+        <li data-name="mess-api" data-lang="PHP" data-group="PHP" data-made="2023" data-private="1"><span class="repos__name">mess-api</span><span class="repos__meta">PHP, 2023, private</span><p>Laravel API for a mess management app</p></li>
+        <li data-name="ISM-Surgicals-Laravel" data-lang="PHP" data-group="PHP" data-made="2022" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/ISM-Surgicals-Laravel" target="_blank" rel="noopener">ISM-Surgicals-Laravel</a><span class="repos__meta">PHP, 2022</span><p>System for a surgical instruments factory</p></li>
+        <li data-name="mess_app" data-lang="Dart" data-group="Other" data-made="2023" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/mess_app" target="_blank" rel="noopener">mess_app</a><span class="repos__meta">Dart, 2023</span><p>Flutter app for mess management</p></li>
+        <li data-name="ism-surgical" data-lang="PHP" data-group="PHP" data-made="2022" data-private="1"><span class="repos__name">ism-surgical</span><span class="repos__meta">PHP, 2022, private</span><p>Website for a surgical instruments company</p></li>
+        <li data-name="medium-clone" data-lang="TypeScript" data-group="TypeScript" data-made="2022" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/medium-clone" target="_blank" rel="noopener">medium-clone</a><span class="repos__meta">TypeScript, 2022</span><p>Medium clone in Next.js</p></li>
+        <li data-name="Love-Dandy" data-lang="HTML" data-group="HTML and CSS" data-made="2022" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Love-Dandy" target="_blank" rel="noopener">Love-Dandy</a><span class="repos__meta">HTML, 2022</span><p>Static website in HTML and SCSS</p></li>
+        <li data-name="Spice-Shine" data-lang="HTML" data-group="HTML and CSS" data-made="2022" data-private="1"><span class="repos__name">Spice-Shine</span><span class="repos__meta">HTML, 2022, private</span><p>Static website in HTML and SCSS</p></li>
+        <li data-name="react-survey-firebase" data-lang="JavaScript" data-group="JavaScript" data-made="2022" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/react-survey-firebase" target="_blank" rel="noopener">react-survey-firebase</a><span class="repos__meta">JavaScript, 2022</span><p>React survey app on Firebase</p></li>
+        <li data-name="UsktGPA" data-lang="JavaScript" data-group="JavaScript" data-made="2022" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/UsktGPA" target="_blank" rel="noopener">UsktGPA</a><span class="repos__meta">JavaScript, 2022</span><p>GPA calculator for University of Sialkot students</p></li>
+        <li data-name="SmartGarbageManagement" data-lang="Other" data-group="Other" data-made="2022" data-private="1"><span class="repos__name">SmartGarbageManagement</span><span class="repos__meta">Other, 2022, private</span><p>Smart Garbage project notes</p></li>
+        <li data-name="smartgarbage" data-lang="Dart" data-group="Other" data-made="2021" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/smartgarbage" target="_blank" rel="noopener">smartgarbage</a><span class="repos__meta">Dart, 2021</span><p>Smart Garbage mobile app in Flutter</p></li>
+        <li data-name="SmartGarbage_API" data-lang="Python" data-group="Other" data-made="2022" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/SmartGarbage_API" target="_blank" rel="noopener">SmartGarbage_API</a><span class="repos__meta">Python, 2022</span><p>Django API for the Smart Garbage app</p></li>
+        <li data-name="Trveller-Custom-CSS-Only" data-lang="CSS" data-group="HTML and CSS" data-made="2022" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Trveller-Custom-CSS-Only" target="_blank" rel="noopener">Trveller-Custom-CSS-Only</a><span class="repos__meta">CSS, 2022</span><p>Responsive page built with CSS only</p></li>
+        <li data-name="Garbage-Detection" data-lang="JavaScript" data-group="JavaScript" data-made="2021" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Garbage-Detection" target="_blank" rel="noopener">Garbage-Detection</a><span class="repos__meta">JavaScript, 2021</span><p>Smart Garbage web app with a live camera page</p></li>
+        <li data-name="RobotReact" data-lang="HTML" data-group="HTML and CSS" data-made="2022" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/RobotReact" target="_blank" rel="noopener">RobotReact</a><span class="repos__meta">HTML, 2022</span><p>React practice project</p></li>
+        <li data-name="ISM-Surgicals" data-lang="JavaScript" data-group="JavaScript" data-made="2022" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/ISM-Surgicals" target="_blank" rel="noopener">ISM-Surgicals</a><span class="repos__meta">JavaScript, 2022</span><p>Online store for surgical instruments</p></li>
+        <li data-name="Railway" data-lang="PHP" data-group="PHP" data-made="2021" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/Railway" target="_blank" rel="noopener">Railway</a><span class="repos__meta">PHP, 2021</span><p>Railway booking system in PHP</p></li>
+        <li data-name="django_pytest_tutorial" data-lang="Other" data-group="Other" data-made="2022" data-private="0"><a class="repos__name" href="https://github.com/Hammad-arshad18/django_pytest_tutorial" target="_blank" rel="noopener">django_pytest_tutorial</a><span class="repos__meta">Other, 2022</span><p>Django testing with pytest (fork)</p></li>
+      </ul>
+    </section>
+
+    <section class="step" id="tools" data-stop="tools" data-section="tools" aria-labelledby="tools-h">
+      <div class="pin">
+        <article class="card">
+          <h2 id="tools-h">Tools I use</h2>
+          <dl class="toolset">
+            <div><dt>Languages and frameworks</dt><dd>PHP, Laravel, Python, Django, JavaScript, TypeScript, Vue.js, Nuxt.js, Vuetify</dd></div>
+            <div><dt>APIs and integrations</dt><dd>REST API design, third-party integrations, webhooks, payment gateways</dd></div>
+            <div><dt>Systems</dt><dd>ERP development, multi-tenant architecture, role-based access control</dd></div>
+            <div><dt>Data and deployment</dt><dd>MySQL, Git, Docker, AWS, Hostinger, server and cloud deployment, CI/CD pipelines, domain setup and migration, cron jobs</dd></div>
+            <div><dt>IT and systems</dt><dd>IT support, hardware and networks, email and cloud administration, backups and access control</dd></div>
+            <div><dt>Front end</dt><dd>HTML, CSS, design systems, Figma to code</dd></div>
+            <div><dt>AI-assisted workflow</dt><dd>Claude Code, Cursor, OpenAI Codex, Antigravity, Qwen</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <footer class="step step--end" id="contact" data-stop="contact" data-section="contact" aria-labelledby="contact-h">
+      <div class="pin">
+        <div class="card card--contact">
+          <h2 id="contact-h">Have a system that needs building?</h2>
+          <p>I'm open to new opportunities. WhatsApp is the fastest way to reach me, and I answer on LinkedIn too.</p>
+          <div class="actions">
+            <a class="btn btn--volt" href="https://wa.me/971568687899" target="_blank" rel="noopener">Message me on WhatsApp</a>
+            <a class="btn btn--line" href="https://www.linkedin.com/in/hammad-arshad18/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          </div>
+          <p class="foot">
+            <a href="https://github.com/Hammad-arshad18" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://twitter.com/Hammadarshad786" target="_blank" rel="noopener">X</a>
+            <a class="foot__mode foot__mode--flat" href="?flat">Plain version</a>
+            <a class="foot__mode foot__mode--drive" href="?drive">3D version</a>
+          </p>
+          <p class="foot foot--small">© <span data-year>2026</span> Hammad Arshad.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="hud" id="hud">
+    <div class="hud__buttons">
+      <button class="chip chip--main" type="button" id="next">Next stop</button>
+      <button class="chip" type="button" id="sound" aria-pressed="false">Sound off</button>
+      <button class="chip chip--touch" type="button" id="boost-btn">Boost</button>
+    </div>
+    <div class="near" id="near" aria-live="polite"></div>
+    <button class="chip chip--main enter" type="button" id="enter">Go inside <kbd>E</kbd></button>
+    <p class="stars" id="stars-box"><b id="stars">0</b> of <span id="stars-all">0</span> stars</p>
+    <div class="dash" aria-hidden="true">
+      <p class="speed"><b id="speed">0</b><span>km/h</span><i id="mode"></i></p>
+      <span class="boost"><i id="boost"></i></span>
+    </div>
+    <canvas class="route" id="route" aria-hidden="true"></canvas>
+    <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+  </div>
+
+  <div class="indoor" id="indoor" hidden>
+    <div class="indoor__bar">
+      <p class="indoor__place">Inside <b id="indoor-place"></b></p>
+      <button class="chip" type="button" id="indoor-exit">Back to the car</button>
+    </div>
+    <article class="indoor__panel" id="indoor-panel" aria-live="polite"></article>
+    <nav class="indoor__list" id="indoor-list" aria-label="Displays in this room"></nav>
+    <p class="indoor__keys"><span class="keys__pad"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> walk, drag to look, <kbd>E</kbd> leave</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
