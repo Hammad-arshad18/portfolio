@@ -8,6 +8,14 @@
   <meta property="og:title" content="Hammad Arshad, senior full stack developer in Dubai">
   <meta property="og:description" content="Drive from Dubai to Riyadh and Sialkot through four years of ERP systems, APIs and Vue interfaces, and walk into each workplace.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hammad-arshad18.github.io/portfolio/">
+  <meta property="og:image" content="https://hammad-arshad18.github.io/portfolio/assets/hammad.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Hammad Arshad">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@Hammadarshad786">
+  <link rel="canonical" href="https://hammad-arshad18.github.io/portfolio/">
   <meta name="theme-color" content="#120d26">
   <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
@@ -20,7 +28,8 @@
         var t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') root.dataset.theme = t;
       } catch (e) {}
-      if (!root.dataset.theme) root.dataset.theme = 'light'; // "light" is the sunset scene, "dark" is the night scene.
+      // "light" is the sunset scene, "dark" is the night scene. With no saved choice, the scene follows the clock in Dubai (UTC+4).
+      if (!root.dataset.theme) { var h = (new Date().getUTCHours() + 4) % 24; root.dataset.theme = h >= 19 || h < 6 ? 'dark' : 'light'; }
       var q = new URLSearchParams(location.search);
       var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var wantFlat = q.has('flat') || (calm && !q.has('drive'));
@@ -34,8 +43,23 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Martian+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Hammad Arshad",
+      "jobTitle": "Senior full stack developer",
+      "url": "https://hammad-arshad18.github.io/portfolio/",
+      "image": "https://hammad-arshad18.github.io/portfolio/assets/hammad.jpg",
+      "address": { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" },
+      "worksFor": { "@type": "Organization", "name": "White Sea Star General Trading" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Sialkot" },
+      "knowsAbout": ["Laravel", "PHP", "Vue.js", "Nuxt.js", "TypeScript", "REST APIs", "ERP systems", "Multi-tenant architecture"],
+      "sameAs": ["https://github.com/Hammad-arshad18", "https://www.linkedin.com/in/hammad-arshad18/", "https://twitter.com/Hammadarshad786"]
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
@@ -45,8 +69,10 @@
 
   <div class="loader" id="loader" role="status">
     <p class="loader__name">Hammad Arshad</p>
-    <p class="loader__note">Starting the engine</p>
-    <span class="loader__road" aria-hidden="true"></span>
+    <p class="loader__role">Senior full stack developer, Dubai</p>
+    <p class="loader__note" id="loader-note">Starting the engine</p>
+    <p class="loader__count" aria-hidden="true"><b id="loader-count">0</b><span>%</span></p>
+    <span class="loader__road" aria-hidden="true"><i></i></span>
   </div>
 
   <nav class="pill" aria-label="Main">
@@ -59,6 +85,10 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <span class="pill__clock">Dubai <time data-clock>--:--</time></span>
+    <button class="pill__cmd" type="button" id="cmd-open" aria-haspopup="dialog" aria-label="Open the menu" title="Jump anywhere" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="pill__cmd-key" data-cmd-key>Ctrl K</span>
+    </button>
     <button class="pill__theme" type="button" id="theme" aria-label="Switch to night" title="Sunset or night">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
     </button>
@@ -69,23 +99,33 @@
     <header class="step step--hero" id="top" data-stop="hero" data-section="top">
       <div class="pin">
         <div class="hero">
+          <div class="hero__top">
+            <p class="hero__id">
+              <img src="assets/hammad-face.webp" alt="" width="192" height="192">
+              <span><b>Hammad Arshad</b><span class="hero__open">Open to new opportunities</span></span>
+            </p>
+            <p class="term" aria-hidden="true">
+              <span class="term__cmd"><i>$</i><span id="term-cmd">whoami</span><b class="term__caret"></b></span>
+              <span class="term__out" id="term-out">hammad, senior full stack developer, Dubai</span>
+            </p>
+          </div>
           <h1 class="hero__title">I build the systems businesses run&nbsp;on.</h1>
           <p class="hero__intro">Senior full stack developer in Dubai. Four years of ERP systems, the APIs behind them and the Vue interfaces in front. This road runs back through my career: Dubai, Riyadh, then Sialkot, where it started.</p>
           <dl class="tally">
-            <div><dt>Years building</dt><dd>4+</dd></div>
-            <div><dt>GitHub repositories</dt><dd>55</dd></div>
-            <div><dt>Live sites and apps</dt><dd>25</dd></div>
+            <div><dt>Years building</dt><dd data-count>4+</dd></div>
+            <div><dt>GitHub repositories</dt><dd data-count>55</dd></div>
+            <div><dt>Live sites and apps</dt><dd data-count>25</dd></div>
           </dl>
           <div class="actions">
             <a class="btn btn--volt" href="#about" id="tour">Take the tour</a>
             <a class="btn btn--line" href="https://wa.me/971568687899" target="_blank" rel="noopener">Message me on WhatsApp</a>
           </div>
           <ul class="keys" aria-label="How to drive">
-            <li class="keys--fine"><span class="keys__pad"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> or the arrow keys to drive</li>
+            <li class="keys--fine"><span class="keys__pad"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> or arrows</li>
             <li class="keys--fine"><kbd>Shift</kbd> boost</li>
-            <li class="keys--fine"><kbd>E</kbd> go inside a building</li>
             <li class="keys--fine"><kbd>Space</kbd> handbrake</li>
-            <li class="keys--fine"><kbd>R</kbd> back on the road</li>
+            <li class="keys--fine"><kbd>E</kbd> go inside</li>
+            <li class="keys--fine"><kbd>R</kbd> reset</li>
             <li class="keys--touch">Use the stick to drive, or tap Next stop</li>
           </ul>
         </div>
@@ -95,7 +135,7 @@
     <section class="step" id="about" data-stop="about" data-section="about" aria-labelledby="about-h">
       <div class="pin">
         <article class="card card--about">
-          <img class="card__portrait" src="assets/hammad.jpg" alt="Hammad Arshad in a navy suit, standing in an office" width="928" height="1120">
+          <img class="card__portrait" src="assets/hammad.webp" alt="Hammad Arshad in a charcoal blazer and a black shirt" width="480" height="480">
           <h2 id="about-h">Senior full stack developer, four years in.</h2>
           <p>I'm Hammad. I build ERP systems, multi-tenant backends and the interfaces in front of them, and I have led the teams that ship them. Today I work at White Sea Star General Trading in Dubai, where I build the company's systems and run its IT.</p>
           <p>I code with agentic tools every day: Claude Code, Cursor, OpenAI Codex, Antigravity and Qwen.</p>
@@ -568,12 +608,15 @@
     <div class="hud__buttons">
       <button class="chip chip--main" type="button" id="next">Next stop</button>
       <button class="chip" type="button" id="sound" aria-pressed="false">Sound off</button>
+      <button class="chip chip--feats" type="button" id="feats-open" aria-haspopup="dialog">Badges <b id="feats-count">0</b> of <span id="feats-all">0</span></button>
       <button class="chip chip--touch" type="button" id="boost-btn">Boost</button>
     </div>
+    <div class="toast" id="toast" role="status"></div>
     <div class="near" id="near" aria-live="polite"></div>
     <button class="chip chip--main enter" type="button" id="enter">Go inside <kbd>E</kbd></button>
     <p class="stars" id="stars-box"><b id="stars">0</b> of <span id="stars-all">0</span> stars</p>
     <div class="dash" aria-hidden="true">
+      <svg class="gauge" viewBox="0 0 120 120"><circle class="gauge__track" cx="60" cy="60" r="54" pathLength="100"/><circle class="gauge__fill" id="gauge" cx="60" cy="60" r="54" pathLength="100"/></svg>
       <p class="speed"><b id="speed">0</b><span>km/h</span><i id="mode"></i></p>
       <span class="boost"><i id="boost"></i></span>
     </div>
@@ -590,6 +633,27 @@
     <nav class="indoor__list" id="indoor-list" aria-label="Displays in this room"></nav>
     <p class="indoor__keys"><span class="keys__pad"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> walk, drag to look, <kbd>E</kbd> leave</p>
   </div>
+
+  <dialog class="sheet cmd" id="cmd" aria-label="Menu">
+    <form class="cmd__box" method="dialog" id="cmd-form">
+      <label class="cmd__field">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input id="cmd-input" type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-label="Search stops, projects and actions" placeholder="Where to? Try a project, a job or a link" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="cmd__esc" type="button" id="cmd-close">Esc</button>
+      </label>
+      <div class="cmd__list" id="cmd-list" role="listbox" aria-label="Results"></div>
+      <p class="cmd__foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> go</span><span><kbd>Esc</kbd> close</span></p>
+    </form>
+  </dialog>
+
+  <dialog class="sheet feats" id="feats" aria-labelledby="feats-h">
+    <div class="feats__head">
+      <h2 id="feats-h">Badges</h2>
+      <button class="chip" type="button" id="feats-close">Close</button>
+    </div>
+    <p class="feats__sum" id="feats-sum"></p>
+    <ul class="feats__list" id="feats-list"></ul>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

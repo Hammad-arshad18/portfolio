@@ -46,6 +46,24 @@ export async function start() {
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   const lowPower = coarse || (navigator.hardwareConcurrency || 8) <= 4;
 
+  // The loader counts up as the world is built. Each stage hands the page one frame to paint the new number.
+  const loadCount = $('loader-count'); const loadNote = $('loader-note');
+  const stage = (share, note) => {
+    root.style.setProperty('--load', share);
+    if (loadCount) loadCount.textContent = Math.round(share * 100);
+    if (loadNote && note) loadNote.textContent = note;
+    return new Promise((r) => setTimeout(r, 24));
+  };
+  // Things the page may want to know about: a star, a jump, a door. Each is announced once.
+  const told = new Set();
+  const tell = (type, value = '') => {
+    const key = `${type}:${value}`;
+    if (told.has(key)) return;
+    told.add(key);
+    window.dispatchEvent(new CustomEvent('drive', { detail: { type, value } }));
+  };
+  await stage(0.06, 'Laying the road');
+
   // Signs are drawn with the page's typeface, so wait for it (briefly) before painting any canvas.
   if (document.fonts && document.fonts.load) {
     await Promise.race([
@@ -179,6 +197,8 @@ export async function start() {
     return 0;
   };
 
+  await stage(0.3, 'Shaping the desert');
+
   /* Terrain ------------------------------------------------------------- */
   const STEP = 5;
   const samples = []; const tangents = [];
@@ -273,6 +293,8 @@ export async function start() {
     scene.add(land);
   }
 
+  await stage(0.55, 'Filling the sea');
+
   /* The sea -------------------------------------------------------------- */
   const waves = (() => {
     const n = 128; const data = new Uint8Array(n * n * 4);
@@ -295,6 +317,8 @@ export async function start() {
     sea.rotation.x = -Math.PI / 2; sea.position.set(-400, -1.5, -760);
     scene.add(sea);
   }
+
+  await stage(0.67, 'Painting the lines');
 
   /* Road surface, lines and lamps --------------------------------------- */
   // A strip that follows the road between two offsets from its centre line. Give "yb" to stand it on edge.
@@ -410,11 +434,19 @@ export async function start() {
     x.strokeStyle = AMBER; x.lineWidth = 26; x.lineCap = 'round'; x.lineJoin = 'round';
     x.beginPath(); x.moveTo(w - 130, 86); x.lineTo(w - 130, 230); x.moveTo(w - 186, 176); x.lineTo(w - 130, 234); x.lineTo(w - 74, 176); x.stroke();
   });
-  const poster = (title, sub, bg, fg, accent) => paint(1024, 512, (x, w, h) => {
+  // A billboard is a browser window: three dots, and the address the project lives at.
+  const poster = (title, sub, bg, fg, accent, url) => paint(1024, 512, (x, w, h) => {
     x.fillStyle = bg; x.fillRect(0, 0, w, h);
-    x.fillStyle = accent; x.fillRect(64, 70, 120, 16);
+    x.fillStyle = 'rgba(0,0,0,0.2)'; x.fillRect(0, 0, w, 86);
+    [CORAL, AMBER, TEAL].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(54 + i * 42, 43, 13, 0, Math.PI * 2); x.fill(); });
+    x.fillStyle = fg; x.globalAlpha = 0.16; x.beginPath(); x.roundRect(190, 19, w - 238, 48, 24); x.fill(); x.globalAlpha = 1;
+    if ('fontStretch' in x) x.fontStretch = 'normal';
+    x.textBaseline = 'middle'; x.font = '500 27px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+    x.fillText(url, 216, 44);
+    if ('fontStretch' in x) x.fontStretch = 'condensed';
+    x.fillStyle = accent; x.fillRect(64, 134, 120, 16);
     x.fillStyle = fg; x.textBaseline = 'alphabetic';
-    fit(x, title, w - 128, 220);
+    fit(x, title, w - 128, 200);
     x.fillText(title, 58, h - 150);
     x.font = `500 46px ${FONT}`;
     x.fillText(sub, 64, h - 68);
@@ -455,6 +487,8 @@ export async function start() {
     group.updateMatrixWorld(true);
     return group;
   };
+
+  await stage(0.72, 'Putting up the signs');
 
   /* Gantry signs: each section is announced like a motorway exit -------- */
   const gantry = (d, text) => {
@@ -498,6 +532,12 @@ export async function start() {
     smartgarbage: ['Smart Garbage', 'Django, Flutter and YOLO', INDIGO, AMBER, CREAM],
     sites: ['Live websites', '25 sites and apps online', CORAL, CREAM, INDIGO],
   };
+  const addressOf = (id) => {
+    const a = document.querySelector(`[data-stop="${id}"] .links a`);
+    if (!a) return id === 'sites' ? '25 sites online' : 'private repository';
+    const u = new URL(a.href);
+    return (u.host.replace(/^www\./, '') + u.pathname).replace(/\/$/, '');
+  };
   projects.forEach((id, i) => {
     const [title, sub, bg, fg, accent, image] = posters[id];
     const g = new THREE.Group();
@@ -505,7 +545,7 @@ export async function start() {
     box(g, 0.4, 4.2, 0.4, M.metal, 3.6, 2.1, -0.3);
     box(g, 12.7, 6.7, 0.4, M.dark, 0, 7.2, -0.22);
     box(g, 12.7, 0.12, 0.12, i % 2 ? M.teal : M.coral, 0, 3.78, 0);
-    const face = panel(g, 12, 6, poster(title, sub, bg, fg, accent), 0, 7.2, 0);
+    const face = panel(g, 12, 6, poster(title, sub, bg, fg, accent, addressOf(id)), 0, 7.2, 0);
     if (image) {
       loader.load(image, (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
@@ -515,6 +555,8 @@ export async function start() {
     facing(g, boards[i], spot(PLAN[id] - 14, LANE));
     pin(g, -3.6, -0.3, 0.34); pin(g, 3.6, -0.3, 0.34);
   });
+
+  await stage(0.76, 'Stacking 55 containers');
 
   /* The port: every repository on GitHub is a container ------------------ */
   const repoItems = [...document.querySelectorAll('.repos__list li')].map((li) => ({
@@ -695,6 +737,8 @@ export async function start() {
     }
   }
 
+  await stage(0.82, 'Building the car');
+
   /* The car -------------------------------------------------------------- */
   const tailMat = new THREE.MeshStandardMaterial({ color: '#5a0d10', emissive: '#ff2a1c', emissiveIntensity: 1.2 });
   const headMat = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#fff4d6' });
@@ -825,6 +869,8 @@ export async function start() {
     props.push(o); apply(o);
     return o;
   };
+
+  await stage(0.85, 'Raising Dubai, Riyadh and Sialkot');
 
   /* The three regions: Dubai, Riyadh and Sialkot ------------------------------ */
   const K = {
@@ -1018,6 +1064,8 @@ export async function start() {
     traffic.push({ car: v.car, lo: v.lo, hi: v.hi, d: lerp(v.lo, v.hi, 0.1 + ((i * 0.37) % 1) * 0.8), v: v.v, cur: v.v, stun: 0, x: 0, z: 0, h: 0 });
   });
 
+  await stage(0.93, 'Lighting the sky');
+
   /* Sky, sun and light --------------------------------------------------- */
   const sunDir = new THREE.Vector3(-0.83, 0.2, -0.52).normalize();
   const moonDir = new THREE.Vector3(-0.45, 0.72, -0.35).normalize();
@@ -1159,10 +1207,13 @@ export async function start() {
   /* Page: stops, cards, nav, HUD ----------------------------------------- */
   const zones = [...document.querySelectorAll('[data-stop]')].filter((el) => el.dataset.stop in PLAN).map((el) => {
     const d = PLAN[el.dataset.stop]; const p = spot(d, LANE);
-    return { el, id: el.dataset.stop, section: el.dataset.section, side: el.dataset.side === 'left' ? -1 : 1, d, x: p.x, z: p.z };
+    const id = el.dataset.stop; const head = el.querySelector('.where') || el.querySelector('h3');
+    const name = { about: 'About', github: 'GitHub', sites: 'Live sites', tools: 'Tools', contact: 'Contact' }[id] || (head ? head.textContent.trim() : '');
+    return { el, id, name, section: el.dataset.section, side: el.dataset.side === 'left' ? -1 : 1, d, x: p.x, z: p.z };
   }).sort((a, b) => a.d - b.d);
   const navLinks = [...document.querySelectorAll('.pill a[href^="#"]')];
   const progress = $('progress'); const nextBtn = $('next'); const soundBtn = $('sound');
+  const gauge = $('gauge'); let nextShown = '';
   const speedEl = $('speed'); const modeEl = $('mode'); const route = $('route'); const stick = $('stick');
   const nearEl = $('near'); const boostEl = $('boost'); const boostBtn = $('boost-btn'); const starsEl = $('stars'); const starsBox = $('stars-box');
   $('stars-all').textContent = starSpots.length;
@@ -1255,6 +1306,15 @@ export async function start() {
     });
   }
 
+  // The menu can send the car to any stop by name.
+  let leave = () => {};
+  window.addEventListener('goto', (e) => {
+    const z = zones.find((q) => q.id === e.detail);
+    if (!z) return;
+    const go = () => { if (z === zones[0]) { auto = null; moved = false; teleport(D0); } else driveTo(z.d); };
+    if (leave()) setTimeout(go, 480); else go();
+  });
+
   let mx = 0; let my = 0; let px = 0; let py = 0;
   if (!coarse) window.addEventListener('pointermove', (e) => { mx = (e.clientX / vw) * 2 - 1; my = (e.clientY / vh) * 2 - 1; });
 
@@ -1297,6 +1357,8 @@ export async function start() {
   });
   const thump = (v) => { shake = Math.max(shake, clamp(v * 0.05, 0, 0.5)); if (audio && audio.on) audio.thump(v * 0.05); };
 
+  await stage(0.96, 'Furnishing the offices');
+
   /* Going inside ---------------------------------------------------------- */
   // Each workplace has a room. Going in swaps the scene and the camera; the car waits where you left it.
   const rooms = buildInteriors(K, kit);
@@ -1305,6 +1367,8 @@ export async function start() {
   const goInside = (id) => { if (insideOn || swap || !rooms.has(id)) return; swap = { t: 0, id, done: false }; auto = null; held.clear(); flash.classList.add('is-on'); };
   const goOutside = () => { if (!insideOn || swap) return; swap = { t: 0, id: null, done: false }; held.clear(); flash.classList.add('is-on'); };
   rooms.onExit = goOutside;
+  leave = () => { if (!insideOn) return false; goOutside(); return true; };
+  window.addEventListener('badge', () => { if (audio && audio.on) audio.chime(2); });
   if (enterBtn) enterBtn.addEventListener('click', () => { if (enterId) goInside(enterId); });
   for (const b of document.querySelectorAll('[data-enter]')) b.addEventListener('click', () => goInside(b.dataset.enter));
   { // Indoors, dragging looks around.
@@ -1555,7 +1619,7 @@ export async function start() {
       swap.t += real;
       if (swap.t > 0.22 && !swap.done) {
         swap.done = true;
-        if (swap.id) { rooms.scene.environment = scene.environment; rooms.scene.environmentIntensity = 0.35; rooms.enter(swap.id); insideOn = true; } else { rooms.exit(); insideOn = false; }
+        if (swap.id) { rooms.scene.environment = scene.environment; rooms.scene.environmentIntensity = 0.35; rooms.enter(swap.id); insideOn = true; tell('inside', swap.id); } else { rooms.exit(); insideOn = false; }
         if (renderPass) { renderPass.scene = insideOn ? rooms.scene : scene; renderPass.camera = insideOn ? rooms.camera : camera; }
         if (insideOn) { renderer.toneMappingExposure = 0.92; if (bloom) { bloom.strength = 0.16; bloom.threshold = 1.05; } } else applyTheme(nightNow); // Rooms are lit the same by day and by night.
       }
@@ -1563,12 +1627,12 @@ export async function start() {
     }
     if (insideOn) {
       rooms.step(real, time, thr, steerIn);
-      if (frameNo % 10 === 0) nextBtn.textContent = rooms.label;
+      if (frameNo % 10 === 0) { nextBtn.textContent = rooms.label; nextShown = ''; }
       if (audio && audio.on) { const t = audio.ctx.currentTime; audio.eg.gain.setTargetAtTime(0, t, 0.1); audio.ng.gain.setTargetAtTime(0, t, 0.1); }
       if (composer) { grade.uniforms.time.value = time % 10; composer.render(real); } else renderer.render(rooms.scene, rooms.camera);
       return;
     }
-    if (thr !== 0 || steerIn !== 0 || hand) { auto = null; moved = true; }
+    if (thr !== 0 || steerIn !== 0 || hand) { auto = null; moved = true; if (thr > 0) tell('drive'); }
     if (boost < 0.03) boostLock = true; else if (boost > 0.3) boostLock = false;
     const nitro = (held.has('boost') || boostHeld) && !boostLock && thr > 0 && !S.air && !auto;
     boost = clamp(boost + (nitro ? -0.4 : 0.15) * real, 0, 1);
@@ -1679,6 +1743,7 @@ export async function start() {
         starsEl.textContent = starCount; starsBox.classList.add('is-on'); starsBox.classList.toggle('is-done', starCount === starSpots.length);
         for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; spark(p.x, p.y, p.z, Math.cos(a) * 5 + S.vx * 0.5, 3 + Math.random() * 4, Math.sin(a) * 5 + S.vz * 0.5, 1.1, '#ffd45e', 0.7); }
         if (audio && audio.on) audio.chime(starCount);
+        tell('stars', starCount);
       }
       if (starGot[i] >= 1) continue;
       if (starGot[i] > 0) starGot[i] = Math.min(1, starGot[i] + real * 3.4);
@@ -1756,6 +1821,7 @@ export async function start() {
             row.append(name, meta); nearEl.append(row);
           }
           beacon.position.set(best.x, best.top + 2.2, best.z);
+          tell('port');
         }
         beacon.visible = !!best;
       }
@@ -1786,10 +1852,15 @@ export async function start() {
       if (id !== enterId) { enterId = id; if (enterBtn) enterBtn.classList.toggle('is-on', !!id); }
     }
     if (frameNo % 6 === 0) {
-      nextBtn.textContent = S.d > END - 8 ? 'Back to the start' : 'Next stop';
+      const ahead = S.d > END - 8 ? null : zones.find((q) => q.d > S.d + 6);
+      const nextText = ahead ? `Next: ${ahead.name}` : 'Back to the start'; // The button names the stop it will drive to.
+      if (nextText !== nextShown) { nextShown = nextText; nextBtn.textContent = nextText; }
       root.classList.toggle('is-moving', moved);
       const shown = Math.round(speed * 3.6);
-      if (shown !== speedShown) { speedShown = shown; speedEl.textContent = shown; }
+      if (shown !== speedShown) { speedShown = shown; speedEl.textContent = shown; if (gauge) gauge.style.strokeDasharray = `${(clamp(speed / 52, 0, 1) * 75).toFixed(1)} 100`; }
+      if (S.air && S.airTime > 0.45) tell('air');
+      if (nitro && speed > 20) tell('boost');
+      if (moved && S.d > END - 10) tell('end');
       const mode = auto ? 'Auto' : S.air && S.airTime > 0.25 ? 'Air' : nitro ? 'Boost' : S.vf < -0.5 ? 'Reverse' : !onRoad ? 'Off road' : '';
       if (mode !== modeShown) { modeShown = mode; modeEl.textContent = mode; }
       progress.style.transform = `scaleX(${clamp((S.d - D0) / (END - D0), 0, 1).toFixed(4)})`;
@@ -1872,5 +1943,6 @@ export async function start() {
 
   applyTheme(nightNow); nightDrawn = nightNow;
   zones[0].el.classList.add('is-active'); active = zones[0];
+  await stage(1, 'Ready');
   requestAnimationFrame((now) => { last = now; tick(now); root.classList.add('is-ready'); });
 }
